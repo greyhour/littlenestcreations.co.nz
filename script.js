@@ -141,6 +141,8 @@
   if (orderForm) {
     var rows = Array.prototype.slice.call(orderForm.querySelectorAll('.basket__item'));
     var subtotal = document.getElementById('order-subtotal');
+    var shippingCost = document.getElementById('order-shipping');
+    var orderTotal = document.getElementById('order-total');
     var basketNote = document.getElementById('basket-note');
     var orderSuccess = document.getElementById('order-success');
     var flashTimer = null;
@@ -173,6 +175,8 @@
     var bundles = function () {
       return bundleSaving > 0 ? Math.min.apply(null, bundleRows.map(quantity)) : 0;
     };
+    // Flat shipping for the whole order, from data-shipping on the "Your order" box
+    var shipping = Number(basket.dataset.shipping) || 0;
     var bundleText = function (sets) {
       return (sets > 1 ? sets + ' × ' : '') + bundleName + ' for ' + money(bundlePrice) + (sets > 1 ? ' each' : '');
     };
@@ -198,7 +202,8 @@
       dealLine.hidden = !message;
     };
 
-    // Update the ticks, the subtotal and the bundle deal, and stop an empty order being sent
+    // Update the ticks, the subtotal, shipping and total and the bundle deal, and stop an empty order being sent.
+    // Returns the subtotal (the pieces only, without shipping).
     var refresh = function () {
       var total = 0;
       rows.forEach(function (row) {
@@ -209,6 +214,9 @@
       var sets = bundles();
       total -= sets * bundleSaving;
       subtotal.textContent = money(total);
+      // shipping is only added once something is in the order
+      shippingCost.textContent = total ? (shipping ? money(shipping) : 'Free') : '–';
+      orderTotal.textContent = money(total ? total + shipping : 0);
       showDeal(sets);
       qtyInput(rows[0]).setCustomValidity(total ? '' : 'Please add at least one piece to your order.');
       return total;
@@ -311,7 +319,9 @@
         };
         if (text('Phone')) data.Phone = text('Phone');
         data.Order = lines.join('\n');
-        data.Subtotal = money(total) + ' + shipping';
+        data.Subtotal = money(total);
+        data.Shipping = shipping ? money(shipping) + ' (flat rate)' : 'Free';
+        data.Total = money(total + shipping);
         data['Delivery address'] = text('Delivery address');
         if (text('Colours and details')) data['Colours and details'] = text('Colours and details');
         if (fields.has('botcheck')) data.botcheck = fields.get('botcheck');

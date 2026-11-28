@@ -229,19 +229,21 @@ h1, h2, h3 { text-wrap: balance; }
 .split .divider, .contact__intro .divider, .order__intro .divider { justify-content: flex-start; }
 
 /* ---------- Shop (creations) ---------- */
-.gift-note {
-  display: flex; align-items: center; gap: 1rem;
-  max-width: 36rem; margin: 0 auto clamp(2.75rem, 6vw, 4rem); padding: 1rem 1.5rem 1rem 1rem;
+/* the free gift and flat shipping notes above the shop */
+.shop-perks {
+  list-style: none; max-width: 36rem; margin: 0 auto clamp(2.75rem, 6vw, 4rem); padding: .2rem 1.5rem .2rem 1rem;
   background: var(--blush-50); border: 1.5px dashed var(--blush-300); border-radius: var(--radius);
 }
-.gift-note__icon {
+.shop-perk { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; }
+.shop-perk + .shop-perk { border-top: 1px dashed var(--blush-300); }
+.shop-perk__icon {
   flex: none; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%;
   background: var(--white); color: var(--rose-700);
 }
-.gift-note__icon svg { width: 1.5rem; height: 1.5rem; }
-.gift-note p { margin: 0; line-height: 1.45; }
-.gift-note strong { display: block; font: 600 1.35rem/1.2 var(--font-serif); color: var(--sage-800); }
-.gift-note span { color: var(--muted); font-size: .98rem; }
+.shop-perk__icon svg { width: 1.5rem; height: 1.5rem; }
+.shop-perk p { margin: 0; line-height: 1.45; }
+.shop-perk strong { display: block; font: 600 1.35rem/1.2 var(--font-serif); color: var(--sage-800); font-variant-numeric: lining-nums; }
+.shop-perk p span { color: var(--muted); font-size: .98rem; }
 
 .shop-group + .shop-group { margin-top: clamp(3.5rem, 8vw, 5.5rem); }
 .shop-group__header { text-align: center; max-width: 36rem; margin: 0 auto clamp(1.4rem, 3vw, 2rem); }
@@ -519,15 +521,18 @@ h1, h2, h3 { text-wrap: balance; }
   -moz-appearance: textfield; appearance: textfield;
 }
 .qty__input::-webkit-outer-spin-button, .qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.basket__summary {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem;
-  margin-top: .9rem; padding: .85rem 1.1rem; border-radius: 14px; background: var(--blush-50);
-}
-.basket__total { margin: 0; color: var(--muted); }
-.basket__total strong { margin: 0 .15rem 0 .3rem; font: 600 1.6rem/1 var(--font-serif); color: var(--sage-800); font-variant-numeric: lining-nums; }
-.basket__gift { margin: 0; display: inline-flex; align-items: center; gap: .45rem; color: var(--rose-700); font-size: .95rem; font-weight: 500; }
+.basket__summary { margin-top: .9rem; padding: .85rem 1.1rem; border-radius: 14px; background: var(--blush-50); }
+/* Subtotal, Shipping and Total, with the amounts on the right */
+.basket__sums { display: grid; gap: .2rem; margin: 0; }
+.basket__line { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.basket__line dt, .basket__line dd { margin: 0; }
+.basket__line dt span { font-size: .85rem; }
+.basket__line dd { font-weight: 500; color: var(--sage-800); font-variant-numeric: lining-nums tabular-nums; }
+.basket__line--total { margin-top: .35rem; padding-top: .6rem; border-top: 1px solid var(--blush-300); color: var(--sage-800); font-weight: 500; }
+.basket__line--total dd { font: 600 1.6rem/1 var(--font-serif); font-variant-numeric: lining-nums; }
+.basket__gift { margin: .75rem 0 0; display: flex; align-items: center; gap: .45rem; color: var(--rose-700); font-size: .95rem; font-weight: 500; }
 .basket__gift svg { flex: none; width: 1.15rem; height: 1.15rem; }
-.basket__deal { flex-basis: 100%; margin: .15rem 0 0; padding-top: .6rem; border-top: 1px dashed var(--blush-300); font-size: .93rem; color: var(--sage-800); }
+.basket__deal { margin: .7rem 0 0; padding-top: .6rem; border-top: 1px dashed var(--blush-300); font-size: .93rem; color: var(--sage-800); }
 .basket__deal strong { font-weight: 600; color: var(--rose-700); }
 @media (max-width: 479px) {
   .basket__item { grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: .65rem; padding-right: .5rem; }

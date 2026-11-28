@@ -114,10 +114,17 @@
           <p class="section__lead">Everything here is handmade by me and available to order. Tap a photo for a closer look, and press Order when something catches your eye.</p>
         </header>
 
-        <div class="gift-note">
-          <span class="gift-note__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2v7.1a1.2 1.2 0 0 0 1.2 1.2h11.2a1.2 1.2 0 0 0 1.2-1.2v-7.1M12 8v12.5"/><path d="M12 8C11.2 5.3 9.6 3.5 7.9 3.5a2.25 2.25 0 0 0 0 4.5M12 8c.8-2.7 2.4-4.5 4.1-4.5a2.25 2.25 0 0 1 0 4.5"/></svg></span>
-          <p><strong>Free small gift with every purchase</strong> <span>A little handmade surprise, tucked in with your order.</span></p>
-        </div>
+        <!-- Free gift and flat shipping. If the shipping price changes, also change data-shipping on "Your order" in the order form below. -->
+        <ul class="shop-perks" role="list">
+          <li class="shop-perk">
+            <span class="shop-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2v7.1a1.2 1.2 0 0 0 1.2 1.2h11.2a1.2 1.2 0 0 0 1.2-1.2v-7.1M12 8v12.5"/><path d="M12 8C11.2 5.3 9.6 3.5 7.9 3.5a2.25 2.25 0 0 0 0 4.5M12 8c.8-2.7 2.4-4.5 4.1-4.5a2.25 2.25 0 0 1 0 4.5"/></svg></span>
+            <p><strong>Free small gift with every purchase</strong> <span>A little handmade surprise, tucked in with your order.</span></p>
+          </li>
+          <li class="shop-perk">
+            <span class="shop-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.75 5.25l8.5 4.5"/></svg></span>
+            <p><strong>Flat $10 shipping anywhere in NZ</strong> <span>One price for the whole order, however many pieces you choose.</span></p>
+          </li>
+        </ul>
 
         <!--
           SHOP CARDS (these have prices and Order buttons)
@@ -246,7 +253,7 @@
           <p>Choose your pieces and tell me where to send them. There's nothing to pay yet. I'll email you to confirm everything first.</p>
           <ol class="steps">
             <li><div><strong>Choose your pieces</strong> <span>Add them to your order and tell me your colours.</span></div></li>
-            <li><div><strong>I'll confirm by email</strong> <span>Along with the shipping cost and how to pay.</span></div></li>
+            <li><div><strong>I'll confirm by email</strong> <span>Along with your total and how to pay.</span></div></li>
             <li><div><strong>Packed and sent your way</strong> <span>With a free small gift tucked inside.</span></div></li>
           </ol>
         </div>
@@ -260,6 +267,8 @@
             Bundle deal: data-bundle on the "Your order" box lists the pieces in the bundle (their data-product names),
             data-bundle-price is what one of each costs together, and data-bundle-name is how the deal is described.
             The discount is worked out automatically, so buying one of each separately gets the bundle price too.
+            Shipping: data-shipping on the "Your order" box is the flat shipping cost for a whole order, in dollars.
+            It's added to the total once something is chosen. If you change it, also change the shipping note at the top of the Shop.
           -->
           <form id="order-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="d4d98cbe-c4c4-47d1-9093-16cd0f10f8ce">
@@ -268,7 +277,7 @@
             <!-- Spam trap: real people never see or tick this -->
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true">
 
-            <fieldset class="basket" data-bundle="wreath candy-cane" data-bundle-price="15" data-bundle-name="wreath &amp; candy cane">
+            <fieldset class="basket" data-bundle="wreath candy-cane" data-bundle-price="15" data-bundle-name="wreath &amp; candy cane" data-shipping="10">
               <legend class="basket__title">Your order</legend>
               <p class="basket__note" id="basket-note" role="status" aria-live="polite"></p>
               <ul class="basket__list" role="list">
@@ -319,7 +328,11 @@
                 </li>
               </ul>
               <div class="basket__summary">
-                <p class="basket__total" aria-live="polite" aria-atomic="true">Subtotal <strong id="order-subtotal">$0</strong> + shipping</p>
+                <dl class="basket__sums">
+                  <div class="basket__line"><dt>Subtotal</dt> <dd id="order-subtotal">$0</dd></div>
+                  <div class="basket__line"><dt>Shipping <span>(flat rate)</span></dt> <dd id="order-shipping">–</dd></div>
+                  <div class="basket__line basket__line--total" aria-live="polite" aria-atomic="true"><dt>Total</dt> <dd id="order-total">$0</dd></div>
+                </dl>
                 <p class="basket__gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2v7.1a1.2 1.2 0 0 0 1.2 1.2h11.2a1.2 1.2 0 0 0 1.2-1.2v-7.1M12 8v12.5"/><path d="M12 8C11.2 5.3 9.6 3.5 7.9 3.5a2.25 2.25 0 0 0 0 4.5M12 8c.8-2.7 2.4-4.5 4.1-4.5a2.25 2.25 0 0 1 0 4.5"/></svg>Free small gift included</p>
                 <p class="basket__deal" id="basket-deal" aria-live="polite" hidden></p>
               </div>
@@ -361,7 +374,7 @@
           <div class="form-success" id="order-success" hidden>
             <img src="images/logo-mark.webp" alt="" width="193" height="193" loading="lazy">
             <h3 id="order-success-title" tabindex="-1">Thank you!</h3>
-            <p>Your order is on its way to me. I'll email you soon to confirm the details, shipping and payment.</p>
+            <p>Your order is on its way to me. I'll email you soon to confirm everything and let you know how to pay.</p>
             <button class="btn btn--ghost" type="button" id="order-again">Place another order</button>
           </div>
         </div>
