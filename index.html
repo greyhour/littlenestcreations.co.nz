@@ -129,6 +129,8 @@
             Two names with a space between highlights both lines so people can choose how many of each.
             Adding data-bundle to the button puts one of each into the order instead.
           - Changing a price? Change it here and in the order form further down (data-price and the "$.. each" text).
+          - Sizes: the "Size:" line on a card (product__note--size). If a size changes, also change it in that photo's
+            data-caption and in its order form line (basket__size).
             The bundle price is data-bundle-price on the order form's "Your order" box.
           - A brand new kind of piece also needs its own line in "Your order" in the order form.
         -->
@@ -139,7 +141,7 @@
           </header>
           <ul class="products" role="list">
             <li class="product">
-              <a class="product__media" href="images/creations/christmas-candy-canes-lg.jpg" data-caption="Candy cane ornaments in red and white">
+              <a class="product__media" href="images/creations/christmas-candy-canes-lg.jpg" data-caption="Candy cane ornaments in red and white, each 8 cm tall">
                 <img src="images/creations/christmas-candy-canes-sm.jpg" width="600" height="800" loading="lazy" decoding="async"
                      alt="Two crochet candy cane ornaments in sparkly red and white stripes, hanging from a snow-flocked Christmas tree">
                 <span class="product__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
@@ -147,6 +149,7 @@
               <div class="product__body">
                 <h4 class="product__title">Candy cane ornament</h4>
                 <p class="product__tag">Available</p>
+                <p class="product__note product__note--size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Size: <strong>8&nbsp;cm</strong> tall</p>
                 <div class="product__buy">
                   <p class="product__price"><strong>$8</strong> each <span class="product__ship">+ shipping</span></p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="candy-cane">Order<span class="visually-hidden">, candy cane ornament</span></a>
@@ -154,7 +157,7 @@
               </div>
             </li>
             <li class="product">
-              <a class="product__media" href="images/creations/christmas-wreath-lg.jpg" data-caption="A sparkly green wreath ornament with a red bow">
+              <a class="product__media" href="images/creations/christmas-wreath-lg.jpg" data-caption="A sparkly green wreath ornament with a red bow, 6 cm across">
                 <img src="images/creations/christmas-wreath-sm.jpg" width="600" height="800" loading="lazy" decoding="async"
                      alt="A sparkly green crochet wreath ornament tied with a red bow and stitched with red, hanging from a snow-flocked Christmas tree">
                 <span class="product__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
@@ -162,6 +165,7 @@
               <div class="product__body">
                 <h4 class="product__title">Wreath ornament</h4>
                 <p class="product__tag">Available</p>
+                <p class="product__note product__note--size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Size: <strong>6&nbsp;cm</strong> across</p>
                 <div class="product__buy">
                   <p class="product__price"><strong>$8</strong> each <span class="product__ship">+ shipping</span></p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="wreath">Order<span class="visually-hidden">, wreath ornament</span></a>
@@ -169,7 +173,7 @@
               </div>
             </li>
             <li class="product">
-              <a class="product__media" href="images/creations/christmas-wreath-and-candy-cane-lg.jpg" data-caption="A wreath ornament and a candy cane ornament">
+              <a class="product__media" href="images/creations/christmas-wreath-and-candy-cane-lg.jpg" data-caption="A wreath ornament (6 cm across) and a candy cane ornament (8 cm tall)">
                 <img src="images/creations/christmas-wreath-and-candy-cane-sm.jpg" width="600" height="800" loading="lazy" decoding="async"
                      alt="A sparkly green crochet wreath ornament with a red bow and red stitching, hanging above a red and white candy cane ornament on a snowy Christmas tree">
                 <span class="product__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
@@ -177,6 +181,7 @@
               <div class="product__body">
                 <h4 class="product__title">Wreath &amp; candy cane bundle</h4>
                 <p class="product__tag">Available</p>
+                <p class="product__note product__note--size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Wreath <strong>6&nbsp;cm</strong><br>Candy cane <strong>8&nbsp;cm</strong></p>
                 <p class="product__note product__note--deal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Bundle deal: save $1</p>
                 <div class="product__buy">
                   <p class="product__price"><strong>$15</strong> for both <span class="product__ship">+ shipping</span></p>
@@ -269,7 +274,7 @@
               <ul class="basket__list" role="list">
                 <li class="basket__item" data-product="candy-cane" data-price="8">
                   <img src="images/creations/christmas-candy-canes-sm.jpg" alt="" width="600" height="800" loading="lazy" decoding="async">
-                  <label class="basket__label" for="qty-candy-cane"><span class="basket__name">Candy cane ornament</span> <span class="basket__price">$8 each</span></label>
+                  <label class="basket__label" for="qty-candy-cane"><span class="basket__name">Candy cane ornament</span> <span class="basket__size">8 cm tall</span> <span class="basket__price">$8 each</span></label>
                   <div class="qty">
                     <button class="qty__btn" type="button" data-step="-1" aria-label="Remove one candy cane ornament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
                     <input class="qty__input" id="qty-candy-cane" name="Candy cane ornaments" type="number" inputmode="numeric" min="0" max="20" step="1" value="0">
@@ -278,7 +283,7 @@
                 </li>
                 <li class="basket__item" data-product="wreath" data-price="8">
                   <img src="images/creations/christmas-wreath-sm.jpg" alt="" width="600" height="800" loading="lazy" decoding="async">
-                  <label class="basket__label" for="qty-wreath"><span class="basket__name">Wreath ornament</span> <span class="basket__price">$8 each</span></label>
+                  <label class="basket__label" for="qty-wreath"><span class="basket__name">Wreath ornament</span> <span class="basket__size">6 cm across</span> <span class="basket__price">$8 each</span></label>
                   <div class="qty">
                     <button class="qty__btn" type="button" data-step="-1" aria-label="Remove one wreath ornament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
                     <input class="qty__input" id="qty-wreath" name="Wreath ornaments" type="number" inputmode="numeric" min="0" max="20" step="1" value="0">
