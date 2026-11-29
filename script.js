@@ -206,7 +206,7 @@
     // Lines in "Your order" with data-colours (the bunnies and comforters) are made in a body and collar colour that
     // people choose, on the piece's shop card or with its Add button in "Your order". Each colour combination gets
     // its own line under the piece, with its own number. The colours are listed on the "Your order" box as a name and
-    // a swatch colour code, e.g. data-body-colours="Cream #F0DCA8, Blush pink #E8BDBC"
+    // a swatch colour code, e.g. data-body-colours="Soft yellow #F0DCA8, Blush pink #E8BDBC"
     var colourList = function (text) {
       return String(text || '').split(',').map(function (item) {
         var match = item.trim().match(/^(.*?)\s*(#[0-9a-f]{3,8})?$/i);
@@ -233,12 +233,12 @@
       var colour = choice.collar.toLowerCase();
       return ' with ' + (many ? colour + ' collars' : withA(colour) + ' collar');
     };
-    // The piece in words, e.g. "cream bunny baby toy with a navy collar"
+    // The piece in words, e.g. "soft yellow bunny baby toy with a navy collar"
     var phrase = function (row, choice, many) {
       var name = (many ? qtyInput(row).name : itemName(row)).toLowerCase();
       return (choice.body ? choice.body.toLowerCase() + ' ' : '') + name + collarWords(choice, many);
     };
-    // The colours for the order email, e.g. "cream body, navy collar"
+    // The colours for the order email, e.g. "soft yellow body, navy collar"
     var describe = function (choice) {
       return parts.filter(function (part) { return choice[part.key]; }).map(function (part) {
         return choice[part.key].toLowerCase() + ' ' + part.label.toLowerCase();
@@ -652,7 +652,7 @@
     refresh();
     window.addEventListener('pageshow', refresh);
 
-    // Add a piece in its chosen colours as its own line in "Your order", e.g. { body: 'Cream', collar: 'Navy' }.
+    // Add a piece in its chosen colours as its own line in "Your order", e.g. { body: 'Soft yellow', collar: 'Navy' }.
     // again: when that colour combination is already there, add another (the Add button in "Your order" does this;
     // a shop card's Order button just says it's there already)
     var addLine = function (row, choice, again) {
@@ -858,6 +858,23 @@
       choosers.forEach(function (entry) { entry.close(); });
     });
 
+    // Every order gets a number so Samantha can match payments to orders, e.g. LN-2911-4821: the day and
+    // month in New Zealand, then four random digits. (There's no database to count orders, so the numbers
+    // don't run in sequence.) It fits the 12 characters of a bank payment's reference. Trying again after a
+    // failed send keeps the same number, so an order that went twice still has one number; the next order gets a new one.
+    var orderNumber = '';
+    var newOrderNumber = function () {
+      var now = new Date();
+      var parts = {};
+      try {
+        new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', day: '2-digit', month: '2-digit' })
+          .formatToParts(now).forEach(function (part) { parts[part.type] = part.value; });
+      } catch (e) { /* an older browser: the visitor's own date, below */ }
+      var date = (parts.day || '') + (parts.month || '');
+      if (!/^\d{4}$/.test(date)) date = ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2);
+      return 'LN-' + date + '-' + Math.floor(1000 + Math.random() * 9000);
+    };
+
     if (window.fetch) {
       orderForm.addEventListener('submit', function (event) {
         event.preventDefault();
@@ -874,7 +891,7 @@
             lines.push(n + ' × ' + itemName(row) + ' (' + money(n * price) + ')');
             return;
           }
-          // one line for each colour combination, e.g. "2 × Bunny baby toy: cream body, navy collar ($50)"
+          // one line for each colour combination, e.g. "2 × Bunny baby toy: soft yellow body, navy collar ($50)"
           linesOf(row).forEach(function (line) {
             var count = lineQty(line);
             if (count) lines.push(count + ' × ' + itemName(row) + ': ' + describe(lineChoice(line)) + ' (' + money(count * price) + ')');
@@ -883,10 +900,13 @@
         var sets = bundles();
         if (sets) lines.push('Bundle deal: ' + bundleText(sets) + ' (-' + money(sets * bundleSaving) + ')');
 
+        if (!orderNumber) orderNumber = newOrderNumber();
+        var number = orderNumber;
         var data = {
           access_key: text('access_key'),
-          subject: 'New order from ' + (name || 'the website') + ' | Little Nest Creations',
+          subject: 'New order ' + number + ' from ' + (name || 'the website') + ' | Little Nest Creations',
           from_name: text('from_name'),
+          'Order number': number,
           name: name,
           email: text('email')
         };
@@ -900,6 +920,8 @@
         if (fields.has('botcheck')) data.botcheck = fields.get('botcheck');
 
         sendForm(orderForm, data, "Sorry, your order didn't send. Please try again, or message me on Instagram or Facebook.", function () {
+          orderNumber = '';
+          document.getElementById('order-number').textContent = number;
           thankYou(orderForm, orderSuccess, name);
           basketNote.textContent = '';
           refresh();
