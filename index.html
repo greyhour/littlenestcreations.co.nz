@@ -139,6 +139,15 @@
           - Sizes: the "Size:" line on a card (product__note--size). If a size changes, also change it in that photo's
             data-caption and in its order form line (basket__size).
             The bundle price is data-bundle-price on the order form's "Your order" box.
+          - Colours: a card whose Order button fills in a line with data-colours gets Body and Collar colour swatches
+            automatically (and a Bunny or Bear choice when it fills in two lines). The colours themselves are listed once,
+            on "Your order" in the order form. Order then adds the piece in the chosen colours as its own line there.
+          - Colour photos: the <template class="product__photos"> under a card's photo lists photos to show when a body
+            colour is chosen. Each link's data-colour is the body colour's name exactly as it's listed on "Your order".
+            data-kind (bunny-comforter or bear-comforter) makes a photo only for that kind; a photo with data-kind and
+            no data-colour shows when that kind is chosen before a colour. Use the same small and large photos as
+            everywhere else (-sm.jpg in the img, -lg.jpg in the link).
+          - The id on a card (e.g. id="shop-bunny-toy") is where the gallery's buttons go, so keep it if you edit the card.
           - A brand new kind of piece also needs its own line in "Your order" in the order form.
         -->
         <div class="shop-group">
@@ -158,7 +167,7 @@
                 <p class="product__tag">Available</p>
                 <p class="product__note product__note--size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Size: <strong>8&nbsp;cm</strong> tall</p>
                 <div class="product__buy">
-                  <p class="product__price"><strong>$8</strong> each <span class="product__ship">+ shipping</span></p>
+                  <p class="product__price"><strong>$8</strong> each</p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="candy-cane">Order<span class="visually-hidden">, candy cane ornament</span></a>
                 </div>
               </div>
@@ -174,7 +183,7 @@
                 <p class="product__tag">Available</p>
                 <p class="product__note product__note--size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Size: <strong>6&nbsp;cm</strong> across</p>
                 <div class="product__buy">
-                  <p class="product__price"><strong>$8</strong> each <span class="product__ship">+ shipping</span></p>
+                  <p class="product__price"><strong>$8</strong> each</p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="wreath">Order<span class="visually-hidden">, wreath ornament</span></a>
                 </div>
               </div>
@@ -191,7 +200,7 @@
                 <p class="product__note product__note--size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Wreath <strong>6&nbsp;cm</strong><br>Candy cane <strong>8&nbsp;cm</strong></p>
                 <p class="product__note product__note--deal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Bundle deal: save $1</p>
                 <div class="product__buy">
-                  <p class="product__price"><strong>$15</strong> for both <span class="product__ship">+ shipping</span></p>
+                  <p class="product__price"><strong>$15</strong> for both</p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="wreath candy-cane" data-bundle>Order<span class="visually-hidden">, wreath and candy cane bundle</span></a>
                 </div>
               </div>
@@ -202,37 +211,63 @@
         <div class="shop-group">
           <header class="shop-group__header">
             <h3>Baby toys &amp; comforters</h3>
-            <p>Bunny baby toys and snuggly bunny or bear comforters, each finished with a velvety scrunchie collar. Choose your colours when you order.</p>
+            <p>Bunny baby toys and snuggly bunny or bear comforters, each finished with a velvety scrunchie collar. Pick the body and collar colours you'd like.</p>
           </header>
           <ul class="products" role="list">
-            <li class="product">
+            <li class="product" id="shop-bunny-toy">
               <a class="product__media" href="images/creations/blue-and-cream-bunnies-lg.jpg" data-caption="Bunny baby toys in blue and cream">
                 <img src="images/creations/blue-and-cream-bunnies-sm.jpg" width="600" height="900" loading="lazy" decoding="async"
                      alt="Two crochet bunny baby toys on cream linen: a baby blue bunny with a navy velvet collar and a cream bunny with a blush pink collar">
                 <span class="product__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               </a>
+              <template class="product__photos">
+                <a href="images/creations/cream-bunnies-billy-button-lg.jpg" data-colour="Cream" data-caption="Cream bunny baby toys with latte and blush collars"><img src="images/creations/cream-bunnies-billy-button-sm.jpg" width="600" height="900" decoding="async"
+                   alt="Two cream crochet bunny baby toys, one with a latte velvet collar and one with a blush pink collar, with white flowers and a yellow billy button"></a>
+                <a href="images/creations/blush-bunnies-lg.jpg" data-colour="Blush pink" data-caption="Blush bunny baby toys with lilac and dusty rose collars"><img src="images/creations/blush-bunnies-sm.jpg" width="600" height="900" decoding="async"
+                   alt="Two blush pink crochet bunny baby toys side by side, one with a lilac velvet collar and one with a dusty rose collar, nestled in white linen"></a>
+                <a href="images/creations/grey-bunny-lg.jpg" data-colour="Dove grey" data-caption="A dove grey bunny baby toy with a latte collar"><img src="images/creations/grey-bunny-sm.jpg" width="600" height="900" decoding="async"
+                   alt="A dove grey crochet bunny baby toy with a latte velvet collar and a natural wooden ring, styled with a cream rose"></a>
+                <a href="images/creations/blue-and-grey-bunnies-lg.jpg" data-colour="Baby blue" data-caption="Bunny baby toys in blue and dove grey"><img src="images/creations/blue-and-grey-bunnies-sm.jpg" width="600" height="900" decoding="async"
+                   alt="A baby blue crochet bunny with a navy velvet collar next to a dove grey bunny with a blush pink collar, both on wooden rings"></a>
+              </template>
               <div class="product__body">
                 <h4 class="product__title">Bunny baby toy</h4>
                 <p class="product__tag">Available</p>
                 <p class="product__note"><span class="swatches" aria-hidden="true"><i class="swatch swatch--cream"></i><i class="swatch swatch--blush"></i><i class="swatch swatch--blue"></i><i class="swatch swatch--grey"></i></span>Colour options available</p>
                 <div class="product__buy">
-                  <p class="product__price"><strong>$25</strong> each <span class="product__ship">+ shipping</span></p>
+                  <p class="product__price"><strong>$25</strong> each</p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="bunny-toy">Order<span class="visually-hidden">, bunny baby toy</span></a>
                 </div>
               </div>
             </li>
-            <li class="product">
+            <li class="product" id="shop-comforters">
               <a class="product__media" href="images/creations/pink-bear-and-bunny-comforters-lg.jpg" data-caption="A blush bear comforter and bunny comforter">
                 <img src="images/creations/pink-bear-and-bunny-comforters-sm.jpg" width="600" height="800" loading="lazy" decoding="async"
                      alt="A blush pink crochet bear comforter with a dusty rose collar beside a blush pink bunny comforter with a lilac collar, on soft pink blankets with snapdragons and lavender">
                 <span class="product__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               </a>
+              <template class="product__photos">
+                <a href="images/creations/bunny-comforters-trio-lg.jpg" data-kind="bunny-comforter" data-caption="Bunny comforters in cream, blush and dove grey"><img src="images/creations/bunny-comforters-trio-sm.jpg" width="600" height="800" decoding="async"
+                   alt="Three crochet bunny comforters on soft blankets: a cream bunny with a blush collar, a blush pink bunny with a dusty rose collar and a dove grey bunny with a blush collar, surrounded by fresh flowers"></a>
+                <a href="images/creations/bear-comforters-trio-lg.jpg" data-kind="bear-comforter" data-caption="Bear comforters in baby blue, cream and blush"><img src="images/creations/bear-comforters-trio-sm.jpg" width="600" height="800" decoding="async"
+                   alt="Three crochet bear comforters on soft blankets: baby blue with a navy collar, cream with a blush collar and blush pink with a dusty rose collar, surrounded by fresh flowers"></a>
+                <a href="images/creations/cream-comforter-and-bunny-toy-lg.jpg" data-colour="Cream" data-kind="bunny-comforter" data-caption="A cream bunny comforter and baby toy"><img src="images/creations/cream-comforter-and-bunny-toy-sm.jpg" width="600" height="800" decoding="async"
+                   alt="A cream crochet bunny comforter with a latte collar on a soft lemon blanket, beside a cream bunny baby toy with a blush collar and a wooden ring"></a>
+                <a href="images/creations/bear-comforters-trio-lg.jpg" data-colour="Cream" data-kind="bear-comforter" data-caption="Bear comforters in baby blue, cream and blush"><img src="images/creations/bear-comforters-trio-sm.jpg" width="600" height="800" decoding="async"
+                   alt="Three crochet bear comforters on soft blankets: baby blue with a navy collar, cream with a blush collar and blush pink with a dusty rose collar, surrounded by fresh flowers"></a>
+                <a href="images/creations/pink-bear-and-bunny-comforters-lg.jpg" data-colour="Blush pink" data-caption="A blush bear comforter and bunny comforter"><img src="images/creations/pink-bear-and-bunny-comforters-sm.jpg" width="600" height="800" decoding="async"
+                   alt="A blush pink crochet bear comforter with a dusty rose collar beside a blush pink bunny comforter with a lilac collar, on soft pink blankets with snapdragons and lavender"></a>
+                <a href="images/creations/grey-bunny-and-bear-comforters-lg.jpg" data-colour="Dove grey" data-caption="Dove grey bunny and bear comforters"><img src="images/creations/grey-bunny-and-bear-comforters-sm.jpg" width="600" height="800" decoding="async"
+                   alt="A dove grey crochet bunny comforter with a blush collar and a dove grey bear comforter with a latte collar, on soft peach blankets among snapdragons, lilies and lavender"></a>
+                <a href="images/creations/blue-bunny-and-bear-comforters-lg.jpg" data-colour="Baby blue" data-caption="Baby blue bunny and bear comforters"><img src="images/creations/blue-bunny-and-bear-comforters-sm.jpg" width="600" height="800" decoding="async"
+                   alt="A baby blue crochet bunny comforter with a latte collar and a baby blue bear comforter with a navy collar, on soft blue blankets beside lilies and a yellow chrysanthemum"></a>
+              </template>
               <div class="product__body">
                 <h4 class="product__title">Bunny or bear comforter</h4>
                 <p class="product__tag">Available</p>
                 <p class="product__note"><span class="swatches" aria-hidden="true"><i class="swatch swatch--cream"></i><i class="swatch swatch--blush"></i><i class="swatch swatch--blue"></i><i class="swatch swatch--grey"></i></span>Colour options available</p>
                 <div class="product__buy">
-                  <p class="product__price"><strong>$25</strong> each <span class="product__ship">+ shipping</span></p>
+                  <p class="product__price"><strong>$25</strong> each</p>
                   <a class="btn btn--primary btn--sm" href="#order-form" data-order="bunny-comforter bear-comforter">Order<span class="visually-hidden">, bunny or bear comforter</span></a>
                 </div>
               </div>
@@ -252,7 +287,7 @@
           <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.7 12 21 12 21z"/></svg></div>
           <p>Choose your pieces and tell me where to send them. There's nothing to pay yet. I'll email you to confirm everything first.</p>
           <ol class="steps">
-            <li><div><strong>Choose your pieces</strong> <span>Add them to your order and tell me your colours.</span></div></li>
+            <li><div><strong>Choose your pieces</strong> <span>Pick your colours and add them to your order.</span></div></li>
             <li><div><strong>I'll confirm by email</strong> <span>Along with your total and how to pay.</span></div></li>
             <li><div><strong>Packed and sent your way</strong> <span>With a free small gift tucked inside.</span></div></li>
           </ol>
@@ -263,7 +298,11 @@
             Orders are sent by Web3Forms to the same email as the contact form.
             Each line in "Your order" needs data-product (the name the Order buttons use in data-order)
             and data-price (in dollars, used for the subtotal). Keep the price shown in its label the same.
-            data-colours on a line reminds people to tell you their colours when they press Order.
+            Colours: a line with data-colours is chosen in a body and collar colour, with swatches on its shop card or with
+            the Add button it gets here. Each colour combination becomes its own line under it, with its own number.
+            The colours are listed on the "Your order" box in data-body-colours and data-collar-colours: each one is a name
+            and its swatch colour code, with commas in between. Add, remove or rename colours there (and if you rename a
+            body colour, also rename it in the data-colour of the photos on the shop cards).
             Bundle deal: data-bundle on the "Your order" box lists the pieces in the bundle (their data-product names),
             data-bundle-price is what one of each costs together, and data-bundle-name is how the deal is described.
             The discount is worked out automatically, so buying one of each separately gets the bundle price too.
@@ -277,7 +316,9 @@
             <!-- Spam trap: real people never see or tick this -->
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true">
 
-            <fieldset class="basket" data-bundle="wreath candy-cane" data-bundle-price="15" data-bundle-name="wreath &amp; candy cane" data-shipping="10">
+            <fieldset class="basket" data-bundle="wreath candy-cane" data-bundle-price="15" data-bundle-name="wreath &amp; candy cane" data-shipping="10"
+                      data-body-colours="Cream #F0DCA8, Blush pink #E8BDBC, Dove grey #D2D4D3, Baby blue #BED4DC"
+                      data-collar-colours="Blush pink #EEC3C7, Dusty rose #C47274, Lilac #A983C7, Navy #2F3F80, Latte #CBA27E">
               <legend class="basket__title">Your order</legend>
               <p class="basket__note" id="basket-note" role="status" aria-live="polite"></p>
               <ul class="basket__list" role="list">
@@ -356,8 +397,8 @@
                 <textarea class="textarea--short" id="order-address" name="Delivery address" rows="3" autocomplete="street-address" required maxlength="500" placeholder="Street, suburb, town or city and postcode"></textarea>
               </div>
               <div class="field field--full">
-                <label for="order-details">Colours &amp; details <span class="optional">(optional)</span></label>
-                <textarea id="order-details" name="Colours and details" rows="4" maxlength="3000" placeholder="Which colours would you like? You can mention a photo from the gallery. Let me know if it's a gift, or if you need it by a certain date."></textarea>
+                <label for="order-details">Anything else? <span class="optional">(optional)</span></label>
+                <textarea id="order-details" name="Notes" rows="4" maxlength="3000" placeholder="Like if it's a gift, if you need it by a certain date, or if you'd like a colour that isn't listed."></textarea>
               </div>
             </div>
 

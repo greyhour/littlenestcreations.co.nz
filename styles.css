@@ -94,6 +94,8 @@ h1, h2, h3 { text-wrap: balance; }
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+/* anything with the hidden attribute stays hidden, even if a rule below gives it a display */
+[hidden] { display: none !important; }
 .skip-link {
   position: absolute; left: 1rem; top: -100px; z-index: 100;
   background: var(--sage-700); color: #fff; padding: .6rem 1rem; border-radius: 8px;
@@ -301,21 +303,102 @@ h1, h2, h3 { text-wrap: balance; }
 .swatches { display: inline-flex; }
 .swatch { width: 1rem; height: 1rem; border-radius: 50%; background: var(--swatch); border: 2px solid var(--white); box-shadow: 0 0 0 1px rgba(44, 48, 38, .14); }
 .swatch + .swatch { margin-left: -.3rem; }
-.swatch--cream { --swatch: #F3E8D2; }
-.swatch--blush { --swatch: #EFC3C0; }
-.swatch--blue { --swatch: #B9D1E7; }
-.swatch--grey { --swatch: #CBC8C4; }
+.swatch--cream { --swatch: #F0DCA8; }
+.swatch--blush { --swatch: #E8BDBC; }
+.swatch--blue { --swatch: #BED4DC; }
+.swatch--grey { --swatch: #D2D4D3; }
 .product__buy { margin-top: auto; display: grid; gap: .7rem; padding-top: .1rem; }
 .product__price { margin: 0; line-height: 1.3; color: var(--muted); font-size: .92rem; }
 .product__price strong { margin-right: .1rem; font: 600 1.5rem/1 var(--font-serif); color: var(--sage-800); font-variant-numeric: lining-nums; }
-.product__ship { color: var(--sage-800); font-weight: 500; white-space: nowrap; }
 .product__buy .btn { width: 100%; }
+/* cards with colour choices: a little drawing of the piece in the chosen colours sits beside the price */
+.product__buy.has-toy { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.product__buy.has-toy .btn { grid-column: 1 / -1; }
+.product__buy .toy { width: 2.9rem; height: 2.9rem; margin: -.45rem -.2rem -.3rem 0; }
+/* a photo in the chosen colour fades in over the one before */
+.product__media .is-next { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.product__media .is-next.is-in { opacity: 1; }
+/* a card linked to from the gallery (e.g. index.html#shop-bunny-toy) glows for a moment */
+.product:target { animation: spotlight 2.6s ease-out; }
+@keyframes spotlight {
+  0%, 55% { box-shadow: 0 0 0 3px var(--blush-300), var(--shadow); }
+  100% { box-shadow: var(--shadow); }
+}
 .btn--sm { padding: .68rem 1.15rem; font-size: .92rem; }
 .shop-group__more { margin: clamp(1.5rem, 3vw, 2rem) 0 0; text-align: center; }
+
+/* Colour choices: body and collar swatches (and a Bunny | Bear switch) on the bunny and comforter cards, and under
+   their Add buttons in "Your order". script.js makes them from the colours listed on "Your order" in the order form. */
+.picker { display: grid; gap: .7rem; }
+.picker__kinds {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px;
+  border-radius: 999px; background: var(--sage-50); box-shadow: inset 0 0 0 1px var(--sage-100);
+}
+.picker__kind { position: relative; }
+.picker__kind input, .picker__swatch input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer;
+}
+.picker__kind span {
+  display: block; padding: .3rem .4rem; border-radius: 999px; text-align: center;
+  font-size: .88rem; font-weight: 500; line-height: 1.3; color: var(--muted);
+  transition: background-color .2s, color .2s, box-shadow .2s;
+}
+.picker__kind:hover span { color: var(--sage-800); }
+.picker__kind input:checked + span { background: var(--white); color: var(--sage-800); box-shadow: 0 1px 4px -1px rgba(69, 75, 59, .35); }
+.picker__kind input:focus-visible + span { outline: 2px solid var(--rose-700); outline-offset: 1px; }
+/* On a shop card the Bunny | Bear switch sits on the bottom of the photo, which changes with it, so the swatches line
+   up with the card beside it. The photo is 3:4, so its bottom edge is 4/3 of the card's width down. */
+.product .picker__kinds {
+  position: absolute; z-index: 1; top: 0; left: .65rem; max-width: calc(100% - 1.3rem);
+  margin-top: calc(400% / 3 - .65rem); transform: translateY(-100%);
+  background: rgba(250, 251, 245, .95); box-shadow: 0 4px 12px -6px rgba(44, 48, 38, .45);
+}
+.product .picker__kind span { padding-inline: .85rem; color: var(--sage-800); }
+.product .picker__kind input:checked + span { background: var(--sage-700); color: var(--white); box-shadow: none; }
+/* "BODY  Cream": the part, then the colour chosen (or the one under the pointer) */
+.picker__label { display: flex; align-items: baseline; gap: .45rem; min-width: 0; margin: 0 0 .3rem; line-height: 1.3; }
+.picker__name { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--sage-700); }
+.picker__chosen { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; font-weight: 500; color: var(--sage-800); }
+.picker__chosen.is-preview { color: var(--muted); font-weight: 400; }
+.picker__swatches { --gap: .25rem; container-type: inline-size; display: flex; flex-wrap: wrap; gap: var(--gap); }
+.picker__swatch { --size: 2rem; position: relative; flex: none; width: var(--size); height: var(--size); }
+/* five swatches fill the row, from 22px up to 36px each (on phones they sit closer, so five still fit on a 360px screen) */
+@supports (width: 1cqi) { .picker__swatch { --size: clamp(1.375rem, calc((100cqi - 4 * var(--gap) - .5px) / 5), 2.25rem); } }
+@media (max-width: 479px) { .picker__swatches { --gap: .125rem; } }
+.picker__swatch span {
+  --edge: inset 0 0 0 1px rgba(44, 48, 38, .14), inset 0 -3px 5px -2px rgba(44, 48, 38, .2);
+  position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  background: var(--swatch, var(--sage-100)); box-shadow: var(--edge);
+  transition: box-shadow .15s, transform .15s;
+}
+.picker__swatch:hover span { transform: scale(1.08); }
+.picker__swatch input:checked + span { box-shadow: var(--edge), 0 0 0 2px var(--white), 0 0 0 3.5px var(--sage-700); transform: none; }
+.picker__swatch input:focus-visible + span { outline: 2px solid var(--rose-700); outline-offset: 4px; }
+/* pressing Order (or Add to order) before a colour is chosen */
+.picker__part.is-missing .picker__name { color: var(--rose-700); }
+.picker__part.is-missing .picker__swatch span { box-shadow: var(--edge), 0 0 0 2px var(--white), 0 0 0 3.5px var(--blush-300); }
+.picker__part.is-missing .picker__swatches { animation: nudge .45s ease; }
+@keyframes nudge {
+  0%, 100% { transform: none; }
+  20%, 60% { transform: translateX(-3px); }
+  40%, 80% { transform: translateX(3px); }
+}
+.picker__hint { margin: 0; font-size: .85rem; line-height: 1.35; font-weight: 500; color: var(--rose-700); }
+.picker__hint:empty { display: none; }
+.picker__hint.is-tip { color: var(--sage-800); font-weight: 400; }
+
+/* A little drawing of the bunny or bear in the chosen colours (script.js) */
+.toy { display: block; flex: none; width: 2.6rem; height: 2.6rem; overflow: visible; }
+.toy__body { fill: var(--body, var(--sage-50)); stroke: rgba(69, 75, 59, .38); stroke-width: .8; transition: fill .25s; }
+.toy__shade { fill: rgba(69, 75, 59, .1); }
+.toy__collar circle { fill: var(--collar, var(--sage-100)); stroke: rgba(69, 75, 59, .3); stroke-width: .6; transition: fill .25s; }
+
 @media (max-width: 479px) {
   .product__body { padding: .8rem .75rem .85rem; }
   .product__title { font-size: 1.12rem; }
   .product__note { font-size: .84rem; }
+  .picker__kind span { padding-inline: .25rem; font-size: .84rem; }
+  .product .picker__kind span { padding-inline: .6rem; }
 }
 
 /* ---------- Gallery page (photos only, no prices) ---------- */
@@ -534,15 +617,68 @@ h1, h2, h3 { text-wrap: balance; }
 .basket__gift svg { flex: none; width: 1.15rem; height: 1.15rem; }
 .basket__deal { margin: .7rem 0 0; padding-top: .6rem; border-top: 1px dashed var(--blush-300); font-size: .93rem; color: var(--sage-800); }
 .basket__deal strong { font-weight: 600; color: var(--rose-700); }
+/* Bunnies and comforters in "Your order" (made by script.js): an Add button that opens the colour swatches,
+   then one line for each colour combination, each with its own - and + */
+.basket__item--colours > .qty { display: none; }
+.basket__item--colours .basket__label { cursor: default; }
+.basket__add {
+  display: inline-flex; align-items: center; gap: .35rem; justify-self: end;
+  min-height: 2.35rem; padding: .35rem .95rem .35rem .75rem; border-radius: 999px;
+  border: 1.5px solid var(--sage-300); background: var(--white); color: var(--sage-700);
+  font: 500 .92rem/1.2 var(--font-sans); white-space: nowrap; cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.basket__add svg { flex: none; width: 1rem; height: 1rem; }
+.basket__add:hover, .basket__add[aria-expanded="true"] { background: var(--sage-700); border-color: var(--sage-700); color: #fff; }
+.chooser {
+  grid-column: 1 / -1; display: grid; gap: .85rem; margin-top: -.2rem;
+  padding: .85rem .9rem .9rem; border-radius: 12px; background: var(--white);
+  box-shadow: 0 0 0 1px var(--sage-100), 0 8px 20px -14px rgba(69, 75, 59, .45);
+  transition: box-shadow .6s;
+}
+.chooser.is-flash { box-shadow: 0 0 0 1.5px var(--rose-500), 0 8px 20px -14px rgba(69, 75, 59, .45); transition: none; }
+/* Body and Collar side by side when there's room */
+.chooser .picker { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: .75rem 1.25rem; }
+.chooser .picker__hint { grid-column: 1 / -1; }
+.chooser__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.chooser__actions .toy { width: 2.4rem; height: 2.4rem; }
+.chooser__cancel {
+  padding: .4rem .2rem; border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: inherit; font-size: .92rem; text-decoration: underline; text-underline-offset: .2em;
+}
+.chooser__cancel:hover { color: var(--sage-800); }
+.variants { grid-column: 1 / -1; display: grid; gap: .4rem; margin: -.25rem 0 0; padding: 0; list-style: none; }
+.variants:empty { display: none; }
+.variant {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: center; gap: .6rem;
+  padding: .3rem .35rem .3rem .45rem; border-radius: 11px; background: var(--white);
+  box-shadow: 0 0 0 1px var(--sage-100); transition: background-color .6s, box-shadow .6s;
+}
+.variant.is-flash { background: var(--blush-50); box-shadow: 0 0 0 1.5px var(--rose-500); transition: none; }
+.variant .toy { width: 2.4rem; height: 2.4rem; }
+.variant__text { font-size: .92rem; line-height: 1.3; color: var(--muted); }
+.variant__colour { font-weight: 500; color: var(--sage-800); }
+/* the - turns into a bin when there's just one */
+.variant .qty__btn svg + svg { display: none; }
+.variant.is-one .qty__btn[data-step="-1"] svg:first-child { display: none; }
+.variant.is-one .qty__btn[data-step="-1"] svg + svg { display: block; }
 @media (max-width: 479px) {
   .basket__item { grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: .65rem; padding-right: .5rem; }
   .basket__item img { width: 2.6rem; height: 2.6rem; border-radius: 8px; }
   .qty__btn { width: 2.2rem; height: 2.2rem; }
   .qty__input { width: 2.1rem; }
+  .basket__add { padding-inline: .6rem .8rem; }
+  .chooser { padding: .75rem .7rem .8rem; }
+  .chooser__actions { column-gap: .5rem; }
+  .chooser__actions .toy { width: 2rem; height: 2rem; }
+  .variant { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .45rem; }
+  .variant .toy { width: 2rem; height: 2rem; }
 }
 @media (max-width: 359px) {
   .basket__item { grid-template-columns: minmax(0, 1fr) auto; padding-left: .8rem; }
   .basket__item img { display: none; }
+  .variant { grid-template-columns: minmax(0, 1fr) auto; padding-left: .6rem; }
+  .variant .toy, .chooser__actions .toy { display: none; }
 }
 
 /* ---------- Footer ---------- */
